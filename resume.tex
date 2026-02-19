@@ -1,0 +1,207 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Benjamin Blodgett} \\ \vspace{1pt}
+    \small 208-921-9877 $|$ \href{mailto:benjamin@ben256.com}{\underline{benjamin@ben256.com}} $|$
+    \href{https://ben256.com}{\underline{ben256.com}} $|$
+    \href{https://github.com/ben256dev}{\underline{github.com/ben256dev}} $|$
+    \href{https://www.youtube.com/@ben256dev}{\underline{youtube/@ben256dev}} $|$
+    \href{https://ben256.itch.io}{\underline{ben256.itch.io}}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Boise State University}{Boise, ID}
+      {Bachelor of Science in Computer Science, Entrepreneur Emphasis (Sandbox Program)}{Spring 2027}
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\textbf{Voxel Engine} $|$ \emph{C++, OpenGL, GLFW, ImGui}}{}
+          \resumeItemListStart
+            \resumeItem{Built a chunked voxel world engine with real-time GPU rendering and procedural terrain generation}
+            \resumeItem{Designed a meshing pipeline that rebuilds only touched chunks, minimizing per-edit CPU work}
+            \resumeItem{Implemented AABB collision for entity interactions and DDA raycasting for block selection}
+            \resumeItem{Integrated ImGui for real-time debug and engine parameter controls}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{ShtHub} $|$ \emph{Go, C, BLAKE3, Linux, systemd} $|$ \href{https://shthub.org}{\underline{shthub.org}}}{}
+          \resumeItemListStart
+            \resumeItem{Self-hosted file storage platform with a CLI for upload/download/management}
+            \resumeItem{Uses BLAKE3 for fast content hashing and integrity verification of stored objects}
+            \resumeItem{Supports \texttt{raw} and \texttt{html} URL query parameters to serve markdown content as rendered HTML}
+            \resumeItem{Email OTP authentication gates new user registration}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Restream} $|$ \emph{Go, FFmpeg, Linux} $|$ \href{https://github.com/ben256dev/restream}{\underline{github.com/ben256dev/restream}}}{}
+          \resumeItemListStart
+            \resumeItem{Built a CLI tool to simultaneously restream live video to YouTube, Twitch, and Kick from a single source}
+            \resumeItem{Manages multiple output streams via FFmpeg, handling fan-out and per-platform RTMP configuration}
+            \resumeItem{Runs as a lightweight Linux process; designed for reliability during long live sessions}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Audioma} $|$ \emph{React, TypeScript, PWA} $|$ \href{https://audioma.app}{\underline{audioma.app}}}{}
+          \resumeItemListStart
+            \resumeItem{Led a team class project to build a language-learning MVP/mockup demoed to stakeholders}
+            \resumeItem{Served as project manager: scoped features, coordinated teammates, and drove the demo deliverable}
+            \resumeItem{Curated a word-frequency list for grammar scaffolding — involved corpus analysis and data curation}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Audioma Extension} $|$ \emph{JavaScript, WebExtensions API} $|$ \href{https://addons.mozilla.org/en-US/firefox/addon/audioma/}{\underline{Mozilla Add-ons}}}{}
+          \resumeItemListStart
+            \resumeItem{Cross-browser extension (Chrome + Firefox) for primed listening on Netflix and YouTube}
+            \resumeItem{Pauses and auto-hides subtitles to train separation of spoken audio from on-screen text}
+            \resumeItem{Published to the Mozilla Add-ons store; single codebase targeting both browser environments}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Ben256.com — Self-Hosted Platform} $|$ \emph{Linux, systemd, Caddy, TLS, DNS} $|$ \href{https://ben256.com}{\underline{ben256.com}}}{}
+          \resumeItemListStart
+            \resumeItem{Own and operate personal infrastructure hosting multiple live apps and services on Debian Linux}
+            \resumeItem{Configured reverse proxy, automated TLS, and DNS routing to serve multiple domains cleanly}
+            \resumeItem{Automated deployments via systemd units and shell tooling; maintained uptime across projects}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{La Manga Tacos} $|$ \emph{Go, HTML Templates, Three.js, Google Places API} $|$ \href{https://lamangatacos.com}{\underline{lamangatacos.com}}}{}
+          \resumeItemListStart
+            \resumeItem{Client site built with Go server-side rendering via HTML templates; developed in collaboration with the business owner}
+            \resumeItem{Integrates Google Places API for live business hours with an open/close countdown and social media links}
+            \resumeItem{In progress: Three.js map showing the restaurant's location relative to nearby landmarks}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+
+
+%
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: C, C++, Go, Java, C\#, Bash, TypeScript, JavaScript, Python} \\
+     \textbf{Infrastructure \& Tools}{: Debian Linux, systemd, Nginx/Caddy, Cloudflare, Git, ZFS, tmux, Vim/Neovim} \\
+     \textbf{Graphics \& Media}{: OpenGL, GLFW, ImGui, SDL3 GPU, FFmpeg} \\
+     \textbf{Concepts}{: Content-addressed storage, BLAKE3 hashing, structured logging, deployment automation, chunked data, performance measurement} \\
+    }}
+ \end{itemize}
+
+
+%-------------------------------------------
+\end{document}
